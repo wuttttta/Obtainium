@@ -41,6 +41,12 @@ the app ID `dev.imranr.obtainium.push` and the label "Obtainium Push", so it ins
 to the official app. Both are applied at build time by the workflow; the source keeps
 upstream's values.
 
+Android only lets the app that installed (and owns updates of) another app update it without
+asking. The build passes its own package name as `APP_PACKAGE_NAME`, so Obtainium Push only
+tries a silent background install for apps it installed itself. Apps installed by the
+official Obtainium or by hand get an update notification instead; after you update one of
+them once from Obtainium Push, its later updates install silently.
+
 ### Repository secrets
 
 | Secret | Value |

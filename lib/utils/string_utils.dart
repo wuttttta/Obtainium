@@ -9,6 +9,18 @@ bool isObtainiumVariant(String id) =>
     id == '$obtainiumId.push' ||
     id == '$obtainiumId.debug';
 
+const String appPackageName = String.fromEnvironment('APP_PACKAGE_NAME');
+
+bool isOwnInstallerPackage(
+  String installer, {
+  String ownPackage = appPackageName,
+}) {
+  if (ownPackage.isEmpty) {
+    return isObtainiumVariant(installer);
+  }
+  return installer == ownPackage;
+}
+
 /// Builds a regex alternation pattern from a list of hostname strings,
 /// escaping dots.
 String getSourceRegex(List<String> hosts) {

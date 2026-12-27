@@ -203,6 +203,7 @@ jobs:
           --build-name "${{ steps.version.outputs.name }}"
           --build-number "${{ steps.version.outputs.code }}"
           --dart-define=APP_VERSION=${{ steps.version.outputs.base }}
+          --dart-define=APP_PACKAGE_NAME=dev.imranr.obtainium${{ env.APP_ID_SUFFIX }}
 
       - name: Verify signature
         if: env.IS_RELEASE == 'true'

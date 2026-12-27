@@ -44,7 +44,7 @@ class StockInstaller extends Installer {
       return false;
     }
     if (installerPackageName == null ||
-        !isObtainiumVariant(installerPackageName)) {
+        !isOwnInstallerPackage(installerPackageName)) {
       // If we did not install the app, silent install is not possible
       AppLogger.info(
         'App will not be installed silently: Obtainium is not the installing package (current installer: $installerPackageName): ${app.id}',
